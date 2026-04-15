@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BSIT Midterm Grading System</title>
+
+<style>
+body {
+  font-family: Arial;
+  background-color: #fad0c4;
+  padding: 20px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 6px;
+  margin: 5px;
+  width: 130px;
+}
+
+button {
+  padding: 8px 15px;
+  margin: 5px;
+  border: none;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #28a745;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background-color: #ddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>BSIT STUDENT GRADING SYSTEM</h2>
+
+  <input type="text" id="name" placeholder="Name"><br>
+
+  <input type="number" id="quiz" placeholder="Quiz (20%)">
+  <input type="number" id="lab" placeholder="Laboratory (30%)">
+  <input type="number" id="assign" placeholder="Assignment (10%)"><br>
+
+  <input type="number" id="attendance" placeholder="Attendance (10%)">
+  <input type="number" id="exam" placeholder="Major Exam (30%)"><br>
+
+  <button onclick="addStudent()">Add Student</button>
+</div>
+
+<p><b>Final grade will be calculated and displayed at the end</b></p>
+
+<table id="table">
+  <tr>
+    <th>Name</th>
+    <th>Quiz (20%)</th>
+    <th>Laboratory (30%)</th>
+    <th>Assignment (10%)</th>
+    <th>Attendance (10%)</th>
+    <th>Major Exam (30%)</th>
+    <th>Grade</th>
+  </tr>
+</table>
+
+<script>
+function addStudent() {
+  let name = document.getElementById("name").value;
+  let quiz = parseFloat(document.getElementById("quiz").value) || 0;
+  let lab = parseFloat(document.getElementById("lab").value) || 0;
+  let assign = parseFloat(document.getElementById("assign").value) || 0;
+  let attendance = parseFloat(document.getElementById("attendance").value) || 0;
+  let exam = parseFloat(document.getElementById("exam").value) || 0;
+
+  if (name === "") {
+    alert("Please enter student name!");
+    return;
+  }
+
+  // Computation based on given percentages
+  let grade = (quiz * 0.20) +
+              (lab * 0.30) +
+              (assign * 0.10) +
+              (attendance * 0.10) +
+              (exam * 0.30);
+
+  grade = grade.toFixed(2);
+
+  let table = document.getElementById("table");
+  let row = table.insertRow();
+
+  row.innerHTML = `
+    <td>${name}</td>
+    <td>${quiz}</td>
+    <td>${lab}</td>
+    <td>${assign}</td>
+    <td>${attendance}</td>
+    <td>${exam}</td>
+    <td>${grade}</td>
+
+    </td>
+  `;
+
+  resetFields();
+}
+
+function deleteRow(btn) {
+  let row = btn.parentNode.parentNode;
+  row.parentNode.removeChild(row);
+}
+
+function resetFields() {
+  document.getElementById("name").value = "";
+  document.getElementById("quiz").value = "";
+  document.getElementById("lab").value = "";
+  document.getElementById("assign").value = "";
+  document.getElementById("attendance").value = "";
+  document.getElementById("exam").value = "";
+}
+</script>
+
+</body>
+</html>
